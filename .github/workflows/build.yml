@@ -67,23 +67,53 @@ jobs:
             --sdk_root="$HOME/android-sdk" "build-tools;$BT" >/dev/null
           echo "$HOME/android-sdk/build-tools/$BT" >> "$GITHUB_PATH"
 
+
       - name: Download firmware (supers)
         env:
           DONOR_SUPER_URL: ${{ secrets.DONOR_SUPER_URL }}
           STOCK_A04_SUPER_URL: ${{ secrets.STOCK_A04_SUPER_URL }}
           STOCK_A04E_VENDOR_URL: ${{ secrets.STOCK_A04E_VENDOR_URL }}
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p donor stock/target/a04 stock/target/a04e
+
+          download_image() {
+            URL="$1"
+            OUTPUT="$2"
+            TEMP="${OUTPUT}.download"
+
+            echo "Downloading $(basename "$OUTPUT")..."
+
+            curl -fL --retry 5 --retry-all-errors \
+              --retry-delay 3 \
+              -o "$TEMP" "$URL"
+
+            if xz -t "$TEMP" 2>/dev/null; then
+              echo "Detected XZ compression. Decompressing..."
+              xz -dc "$TEMP" > "$OUTPUT"
+              rm -f "$TEMP"
+            else
+              echo "Uncompressed image detected."
+              mv "$TEMP" "$OUTPUT"
+            fi
+
+            echo "Successfully downloaded:"
+            ls -lh "$OUTPUT"
+          }
+
           if [ -n "$DONOR_SUPER_URL" ]; then
-            curl -L --fail -o donor/super.img "$DONOR_SUPER_URL"
+            download_image "$DONOR_SUPER_URL" donor/super.img
           fi
+
           if [ -n "$STOCK_A04_SUPER_URL" ]; then
-            curl -L --fail -o stock/target/a04/super.img "$STOCK_A04_SUPER_URL"
+            download_image "$STOCK_A04_SUPER_URL" stock/target/a04/super.img
           fi
+
           if [ -n "$STOCK_A04E_VENDOR_URL" ]; then
-            curl -L --fail -o stock/target/a04e/vendor.img "$STOCK_A04E_VENDOR_URL"
+            download_image "$STOCK_A04E_VENDOR_URL" stock/target/a04e/vendor.img
           fi
+
+          echo "===== Downloaded firmware ====="
           ls -lh donor stock/target/a04 stock/target/a04e
 
       - name: Build
