@@ -177,6 +177,13 @@ def unpack(force: bool) -> None:
                     shutil.rmtree(dest)
             dest.mkdir(parents=True)
             run([IMGKIT, "unpack", "-i", DONOR / "super.img", "-o", dest, "-c", "-l", "0"])
+            product_prop = dest / "product" / "product" / "etc" / "build.prop"
+            log("===== DONOR PRODUCT BUILD.PROP =====")
+            if product_prop.is_file():
+                for i, line in enumerate(product_prop.read_text(errors="replace").splitlines()[:20], 1):
+                    print(f"{i:02}: {line!r}", flush=True)
+            else:
+                log(f"Missing: {product_prop}")
             for part in PARTS:
                 img_file = dest / f"{part}.img"
                 if not img_file.is_file():
