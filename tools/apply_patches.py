@@ -117,6 +117,13 @@ def apply_edits(port: Path, patches: Path) -> None:
             if not target.is_file():
                 log(f"skip patch (missing target): {rel.with_suffix('')}")
                 continue
+            print(f"\n===== PATCH TARGET: {target} =====", flush=True)
+
+            if target.is_file():
+                for i, line in enumerate(
+                    target.read_text(errors="replace").splitlines()[:20], 1
+                ):
+                    print(f"{i:02}: {line!r}", flush=True)
             subprocess.run(["patch", "-s", "-p0", "-i", str(spec), str(target)], check=True)
             count += 1
     log(f"applied {count} text edits")
