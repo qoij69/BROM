@@ -113,7 +113,7 @@ for _i, part in enumerate(selected, 1):
         str(image), str(source),
     ]
     print("MKFS PATH:", MKFS, flush=True)
-    subprocess.run([str(MKFS), "-V"], check=True, flush=True)
+    subprocess.run([str(MKFS), "-V"], check=True)
 
     print("EROFS COMMAND:")
     print(" ".join(command))
