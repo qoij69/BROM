@@ -108,10 +108,14 @@ for _i, part in enumerate(selected, 1):
     mount_point = "/" if part == "system" else f"/{part}"
     command = [
         str(MKFS), "-zlz4hc,9",
-        "-Eforce-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
+        "-E,legacy-compress,force-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
         f"--mount-point={mount_point}", f"--file-contexts={MERGED_CONTEXTS}",
         str(image), str(source),
     ]
+    subprocess.run(["mkfs.erofs", "-V"], check=True)
+
+    print("EROFS COMMAND:")
+    print(" ".join(command))
     subprocess.run(command, check=True)
     if not image.is_file() or image.stat().st_size == 0:
         raise SystemExit(f"mkfs.erofs did not produce {image}")
