@@ -11,6 +11,6 @@
 -ro.product.system_ext.name=a05sxx
 +ro.product.system_ext.model=SM-A045F
 +ro.product.system_ext.name=a04xx
- ro.product.build.date=Tue Nov 17 16:32:00 KST 2026
+ ro.system_ext.build.date=Tue Nov 17 16:32:00 KST 2026
  ro.system_ext.build.date.utc=1794900720
  ro.system_ext.build.fingerprint=samsung/a05sxx/qssi:15/AP3A.240905.015.A2/A057GXXSDDZK3:user/release-keys
