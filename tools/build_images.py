@@ -112,6 +112,7 @@ for _i, part in enumerate(selected, 1):
         f"--mount-point={mount_point}", f"--file-contexts={MERGED_CONTEXTS}",
         str(image), str(source),
     ]
+    print("MKFS PATH:", MKFS, flush=True)
     subprocess.run([str(MKFS), "-V"], check=True)
 
     print("EROFS COMMAND:")
