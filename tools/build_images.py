@@ -108,11 +108,11 @@ for _i, part in enumerate(selected, 1):
     mount_point = "/" if part == "system" else f"/{part}"
     command = [
         str(MKFS), "-zlz4hc,9",
-        "-E,legacy-compress,force-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
+        "-Elegacy-compress,force-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
         f"--mount-point={mount_point}", f"--file-contexts={MERGED_CONTEXTS}",
         str(image), str(source),
     ]
-    subprocess.run(["mkfs.erofs", "-V"], check=True)
+    subprocess.run([str(MKFS), "-V"], check=True)
 
     print("EROFS COMMAND:")
     print(" ".join(command))
