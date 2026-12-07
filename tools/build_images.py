@@ -108,7 +108,7 @@ for _i, part in enumerate(selected, 1):
     mount_point = "/" if part == "system" else f"/{part}"
     command = [
         str(MKFS), "-zlz4hc,9",
-        "-Elegacy-compress,force-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
+        "-Eforce-inode-compact,^xattr-name-filter" + ("" if part == "vendor" else ",noinline_data"),
         f"--mount-point={mount_point}", f"--file-contexts={MERGED_CONTEXTS}",
         str(image), str(source),
     ]
