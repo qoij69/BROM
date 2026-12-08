@@ -1,25 +1,25 @@
 {
-  "generated": "2026-11-25T11:06:19Z",
+  "generated": "2026-12-08T14:10:55Z",
   "devices": {
     "a04": {
-      "version": "1.6",
-      "version_name": "BROM 1.6",
-      "build": "2026-11-25",
-      "url": "https://huggingface.co/datasets/qoij/brom-ota/resolve/main/BROM_v1.6_a04.zip?download=true",
-      "name": "BROM_v1.6_a04.zip",
-      "size": 3902434778,
-      "sha256": "11e07a3c496daaa17bad4ce6fe28b1a63d3dc90ec90e5986dba402609486c631",
-      "notes_url": "https://raw.githubusercontent.com/qoij69/brom-ota/refs/heads/main/notes/a04/1.6.md"
+      "version": "1.7",
+      "version_name": "BROM 1.7",
+      "build": "2026-12-08",
+      "url": "https://huggingface.co/datasets/EllaTheGirl/brom-ota/resolve/main/BROM_v1.7_a04.zip?download=true",
+      "name": "BROM_v1.7_a04.zip",
+      "size": 3942333914,
+      "sha256": "f99d800e06d4179f93e9f21b8fb243135df9ba036b524522b696406bd3d7781f",
+      "notes_url": "https://raw.githubusercontent.com/qoij69/brom-ota/refs/heads/main/notes/a04/1.7.md"
     },
     "a04e": {
-      "version": "1.6",
-      "version_name": "BROM 1.6",
-      "build": "2026-11-25",
-      "url": "https://huggingface.co/datasets/qoij/brom-ota/resolve/main/BROM_v1.6_a04e.zip?download=true",
-      "name": "BROM_v1.6_a04e.zip",
-      "size": 3870514655,
-      "sha256": "416e231e83a678b1a3b9b613c643127c3fe027629c7521f55c878ec8f9154f54",
-      "notes_url": "https://raw.githubusercontent.com/qoij69/brom-ota/refs/heads/main/notes/a04e/1.6.md"
+      "version": "1.7",
+      "version_name": "BROM 1.7",
+      "build": "2026-12-08",
+      "url": "https://huggingface.co/datasets/EllaTheGirl/brom-ota/resolve/main/BROM_v1.7_a04e.zip?download=true",
+      "name": "BROM_v1.7_a04e.zip",
+      "size": 3910491615,
+      "sha256": "cf66bdaf0cc5c79945f7de602cef178ab12996ee6d33b3012ec24ed77ffb6e4e",
+      "notes_url": "https://raw.githubusercontent.com/qoij69/brom-ota/refs/heads/main/notes/a04e/1.7.md"
     }
   }
 }
